@@ -37,6 +37,10 @@ git status
 
 git add .
 
+git commit -m "README com instruções sobre o Git Hub"
+
+git push
+
 git push -u origin main - Erro
 Isso costuma acontecer quando o computador (provavelmente da escola/SENAI) já tinha um login de outra pessoa salvo no Gerenciador de Credenciais do Windows.
 
