@@ -41,6 +41,10 @@ git commit -m "README com instruções sobre o Git Hub"
 
 git push
 
+git diff README.md - ver o que foi alterado depois do último commit
+
+-------------------------------------------------------------------------------------
+
 git push -u origin main - Erro
 Isso costuma acontecer quando o computador (provavelmente da escola/SENAI) já tinha um login de outra pessoa salvo no Gerenciador de Credenciais do Windows.
 
@@ -59,7 +63,7 @@ git credential-manager github logout
 
 1. Adicionar o repositório do professor como remoto extra
 
-git remote add upstream https://github.com/danielvieira95/AplicacoesWeb_2026.git
+git remote add upstream https://github.com/danielvieira95/Aplicacoes_Mobile_26.git
 
 2. Confirmar que agora tem os dois remotos
 
