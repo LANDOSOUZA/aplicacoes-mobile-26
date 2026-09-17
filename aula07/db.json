@@ -1,0 +1,42 @@
+{
+  "usuario": [
+    {
+      "id": "1",
+      "email": "teste@teste.com",
+      "senha": "123456"
+    }
+  ],
+  "cadastro-usuario": [
+    {
+      "nome": "Lando Souza",
+      "email": "landosouza@com",
+      "senha": "123456",
+      "id": "niKcJxttFkQ"
+    },
+    {
+      "nome": "Lando Souza",
+      "email": "landosouza@txt.com",
+      "senha": "123456",
+      "id": "3lT7a1kFQus"
+    },
+    {
+      "nome": "Lando Souza",
+      "email": "landosouza@txt.com",
+      "senha": "123456",
+      "id": "ZmW7a0eFOD8"
+    },
+    {
+      "nome": "Lando Souza",
+      "email": "landosouzza@txt.com",
+      "senha": "123456",
+      "id": "7htWnM2m8Ak"
+    },
+    {
+      "nome": "Antimofo",
+      "email": "antimofo.com",
+      "senha": "123456",
+      "id": "SA-6ZTIMsuw"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
