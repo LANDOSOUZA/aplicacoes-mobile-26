@@ -1,23 +1,13 @@
 import 'package:flutter/material.dart';
+import 'carrinho_model.dart';
 
 class Checkout extends StatelessWidget {
-  final String nome;
-  final int n_diarias;
-  final int n_pessoas;
-  final int total;
-  final String formaPagamento;
-
-  const Checkout({
-    super.key,
-    required this.nome,
-    required this.n_diarias,
-    required this.n_pessoas,
-    required this.total,
-    required this.formaPagamento,
-  });
+  const Checkout({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final itens = Carrinho.itens;
+
     return Scaffold(
       appBar: AppBar(title: const Text('Confirmação de Pedido')),
       body: Padding(
@@ -25,23 +15,41 @@ class Checkout extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Destino: $nome', style: const TextStyle(fontSize: 22)),
-            const SizedBox(height: 12),
-            Text('Quantidade de diárias: $n_diarias'),
-            Text('Quantidade de pessoas: $n_pessoas'),
-            const SizedBox(height: 12),
-            Text('Forma de pagamento: $formaPagamento'),
-            const SizedBox(height: 12),
+            Expanded(
+              child: ListView.builder(
+                itemCount: itens.length,
+                itemBuilder: (context, index) {
+                  final item = itens[index];
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(item.nome, style: const TextStyle(fontSize: 20)),
+                        Text('Diárias: ${item.nDiarias}  -  Pessoas: ${item.nPessoas}'),
+                        Text('Pagamento: ${item.formaPagamento}'),
+                        Text(
+                          'Subtotal: R\$ ${item.total}',
+                          style: const TextStyle(color: Colors.green),
+                        ), // Text
+                        const Divider(),
+                      ],
+                    ), // Column
+                  ); // Padding
+                },
+              ), // ListView.builder
+            ), // Expanded
             Text(
-              'Valor total: R\$ $total',
+              'Valor total: R\$ ${Carrinho.valorTotal}',
               style: const TextStyle(fontSize: 24, color: Colors.green),
             ), // Text
-            const SizedBox(height: 30),
+            const SizedBox(height: 20),
             ElevatedButton(
               onPressed: () {
+                Carrinho.limpar();
                 Navigator.popUntil(context, (route) => route.isFirst);
               },
-              child: const Text('Voltar para o início'),
+              child: const Text('Confirmar pedido e voltar ao início'),
             ), // ElevatedButton
           ],
         ), // Column

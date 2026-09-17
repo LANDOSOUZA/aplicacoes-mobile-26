@@ -17,7 +17,7 @@ class _CadastroState extends State<Cadastro> {
 
   Future<void> cadastrar() async {
     final response = await http.post(
-      Uri.parse('http://localhost:3000/cadastro-usuario'),
+      Uri.parse('http://10.0.2.2:3000/cadastro-usuario'),
       headers: {'Content-Type': 'application/json'},
       body: jsonEncode({
         'nome': nomeController.text,

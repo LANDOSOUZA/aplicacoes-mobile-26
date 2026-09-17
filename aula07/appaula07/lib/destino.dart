@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'checkout.dart';
+import 'carrinho_model.dart';
 
 class Destino extends StatefulWidget {
   final String nome;
@@ -73,17 +73,18 @@ class _DestinoState extends State<Destino> {
       total = totalCalculado;
     });
 
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => Checkout(
-          nome: widget.nome,
-          n_diarias: n_diarias,
-          n_pessoas: n_pessoas,
-          total: totalCalculado,
-          formaPagamento: formaPagamento == 'pix' ? 'Pix' : 'Cartão/Dinheiro',
-        ),
+    Carrinho.adicionar(
+      ItemCarrinho(
+        nome: widget.nome,
+        nDiarias: n_diarias,
+        nPessoas: n_pessoas,
+        total: totalCalculado,
+        formaPagamento: formaPagamento == 'pix' ? 'Pix' : 'Cartão/Dinheiro',
       ),
+    );
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Adicionado ao carrinho!')),
     );
   }
 

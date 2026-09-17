@@ -18,10 +18,10 @@ class _LoginState extends State<Login> {
 
   Future<void> fazerLogin() async {
     final respUsuario = await http.get(
-      Uri.parse('http://localhost:3000/usuario'),
+      Uri.parse('http://10.0.2.2:3000/usuario'),
     );
     final respCadastro = await http.get(
-      Uri.parse('http://localhost:3000/cadastro-usuario'),
+      Uri.parse('http://10.0.2.2:3000/cadastro-usuario'),
     );
 
     if (respUsuario.statusCode == 200 && respCadastro.statusCode == 200) {
